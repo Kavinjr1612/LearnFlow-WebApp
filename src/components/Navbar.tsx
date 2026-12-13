@@ -5,6 +5,7 @@ import { GraduationCap, User, LogOut, Menu, X, Download } from 'lucide-react';
 import { APP_CONFIG } from '@/lib/appConfig';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { useState, useEffect } from 'react';
+import { getDashboardRoute } from '@/lib/utils';
 import { getAvatarColor } from '@/lib/avatarColors';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { NotificationCenter } from '@/components/NotificationCenter';
@@ -12,6 +13,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSepara
 export function Navbar() {
   const {
     user,
+    loading,
     logout
   } = useAuth();
   const location = useLocation();
@@ -25,19 +27,11 @@ export function Navbar() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-  const handleLogout = () => {
-    logout();
+  const handleLogout = async () => {
+    await logout();
     navigate('/');
   };
-  const getHomeRoute = () => {
-    if (!user) return '/';
-    if (user.role === 'super_admin') return '/super-admin';
-    if (user.role === 'department_admin') return '/department-admin';
-    if (user.role === 'instructor') return '/instructor/home';
-    if (user.role === 'admin') return '/admin';
-    if (user.role === 'student') return '/student/dashboard';
-    return '/';
-  };
+  const getHomeRoute = () => getDashboardRoute(user?.role);
   const isActive = (path: string) => location.pathname === path;
   const avatarColor = user ? getAvatarColor(user.name) : '';
   return <header className={`sticky top-0 z-50 w-full transition-all duration-300 ${scrolled ? 'bg-background/80 backdrop-blur-xl border-b shadow-sm' : 'bg-background/50 backdrop-blur-sm'}`}>
@@ -124,14 +118,14 @@ export function Navbar() {
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
-            </> : <>
+            </> : !loading ? <>
               <Button variant="ghost" onClick={() => navigate('/login')}>
                 Login
               </Button>
               <Button onClick={() => navigate('/signup')}>
                 Sign Up
               </Button>
-            </>}
+            </> : null}
         </div>
       </div>
       
