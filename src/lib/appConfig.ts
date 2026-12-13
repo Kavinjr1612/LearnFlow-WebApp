@@ -1,6 +1,6 @@
-// Update this URL after uploading your APK to Supabase Storage or other hosting
+// Android APK hosted via automated GitHub Release build
 export const APP_CONFIG = {
-  androidApkUrl: 'https://wjlybfshxpamzngalghv.supabase.co/storage/v1/object/public/Apk/app-debug.apk',
+  androidApkUrl: 'https://github.com/Kavinjr1612/LearnFlow-WebApp/releases/latest/download/app-debug.apk',
   appVersion: '1.0.0',
   apkFileName: 'app-debug.apk'
 };

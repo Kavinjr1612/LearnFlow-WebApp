@@ -65,6 +65,8 @@ export function Navbar() {
                 <a 
                   href={APP_CONFIG.androidApkUrl} 
                   download={APP_CONFIG.apkFileName}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="font-medium smooth-transition text-foreground hover:text-primary flex items-center gap-2"
                 >
                   <Download className="h-4 w-4" />
@@ -148,6 +150,8 @@ export function Navbar() {
                 <a 
                   href={APP_CONFIG.androidApkUrl} 
                   download={APP_CONFIG.apkFileName}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="px-4 py-2 rounded-md smooth-transition hover:bg-accent flex items-center gap-2"
                   onClick={() => setMobileMenuOpen(false)}
                 >
