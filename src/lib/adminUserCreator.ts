@@ -26,17 +26,20 @@ function isInvalidApiKeyError(message?: string): boolean {
   );
 }
 
-async function isEmailAutoConfirmEnabled(): Promise<boolean> {
-  if (!supabaseUrl || !supabaseAnonKey) return false;
+async function getEmailAuthStatus(): Promise<{ emailEnabled: boolean; autoConfirm: boolean }> {
+  if (!supabaseUrl || !supabaseAnonKey) return { emailEnabled: false, autoConfirm: false };
   try {
     const res = await fetch(`${supabaseUrl}/auth/v1/settings`, {
       headers: { apikey: supabaseAnonKey },
     });
-    if (!res.ok) return false;
+    if (!res.ok) return { emailEnabled: false, autoConfirm: false };
     const settings = await res.json();
-    return settings?.mailer_autoconfirm === true;
+    return {
+      emailEnabled: settings?.external?.email !== false,
+      autoConfirm: settings?.mailer_autoconfirm === true,
+    };
   } catch {
-    return false;
+    return { emailEnabled: false, autoConfirm: false };
   }
 }
 
@@ -67,13 +70,20 @@ export async function createUserAccount({
     }
   }
 
-  // Admin key is missing or invalid; only use anon signUp if accounts auto-confirm
-  const autoConfirm = await isEmailAutoConfirmEnabled();
+  // Admin key is missing or invalid; only use anon signUp if Email is enabled and auto-confirms
+  const { emailEnabled, autoConfirm } = await getEmailAuthStatus();
+  if (!emailEnabled) {
+    return {
+      userId: null,
+      error:
+        'Email provider is disabled in Supabase. In Supabase Dashboard → Authentication → Providers → Email, keep "Enable Email provider" ON and turn OFF "Confirm email".',
+    };
+  }
   if (!autoConfirm) {
     return {
       userId: null,
       error:
-        'Invalid Supabase service role key in .env while "Confirm email" is enabled. Either paste the valid service_role key into VITE_SUPABASE_SERVICE_ROLE_KEY in .env (Supabase Dashboard → Project Settings → API) or turn off "Confirm email" in Supabase Dashboard → Authentication → Providers → Email.',
+        'Invalid Supabase service role key in .env while "Confirm email" is enabled. Either turn OFF "Confirm email" (keep Email provider ON) in Supabase Dashboard → Authentication → Providers → Email, or paste the valid service_role key into VITE_SUPABASE_SERVICE_ROLE_KEY in .env.',
     };
   }
 

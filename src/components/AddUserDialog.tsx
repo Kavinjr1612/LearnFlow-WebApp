@@ -46,7 +46,7 @@ export function AddUserDialog({
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState({
     name: prefillData?.name || '',
-    email: prefillData ? `${prefillData.studentId.toLowerCase()}${prefillData.name.toLowerCase().replace(/\s+/g, '')}@student.com` : '',
+    email: prefillData ? `${prefillData.studentId.toLowerCase()}${prefillData.name.toLowerCase().replace(/[^a-z0-9]/g, '')}@student.com` : '',
     password: '12345678',
     studentId: prefillData?.studentId || '',
     employeeId: ''
@@ -58,7 +58,7 @@ export function AddUserDialog({
     if (prefillData) {
       setFormData({
         name: prefillData.name,
-        email: `${prefillData.studentId.toLowerCase()}${prefillData.name.toLowerCase().replace(/\s+/g, '')}@student.com`,
+        email: `${prefillData.studentId.toLowerCase()}${prefillData.name.toLowerCase().replace(/[^a-z0-9]/g, '')}@student.com`,
         password: '12345678',
         studentId: prefillData.studentId,
         employeeId: ''
