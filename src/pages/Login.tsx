@@ -185,13 +185,13 @@ export default function Login() {
                   <Input
                     id="studentId"
                     type="text"
-                    placeholder="CS001"
+                    placeholder="CS2024001"
                     value={studentId}
                     onChange={(e) => setStudentId(e.target.value.toUpperCase())}
                     required
                     className="h-11 border-2"
                   />
-                  <p className="text-xs text-muted-foreground">Enter your Student ID (e.g., CS001, EE042)</p>
+                  <p className="text-xs text-muted-foreground">Enter your Student ID (e.g., CS2024001, EE2024001)</p>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="password-student" className="text-sm font-medium">Password</Label>
@@ -235,7 +235,7 @@ export default function Login() {
                 <p><span className="font-medium">CS Admin:</span> cs-admin@test.com / 12345678</p>
                 <p><span className="font-medium">CS Instructor:</span> cs-instructor@test.com / 12345678</p>
                 <p><span className="font-medium">Student (Email):</span> student1@test.com / 12345678</p>
-                <p><span className="font-medium">Student (ID):</span> CS001 / 12345678</p>
+                <p><span className="font-medium">Student (ID):</span> CS2024001 / 12345678</p>
               </div>
             </div>
             </>

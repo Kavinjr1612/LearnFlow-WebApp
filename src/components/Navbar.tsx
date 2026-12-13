@@ -133,7 +133,7 @@ export function Navbar() {
       {user && mobileMenuOpen && <div className="md:hidden border-t bg-card animate-in slide-in-from-top">
           <nav className="container mx-auto px-4 py-4 flex flex-col gap-3">
             <Link to={getHomeRoute()} className={`px-4 py-2 rounded-md smooth-transition ${isActive(getHomeRoute()) ? 'bg-primary text-primary-foreground' : 'hover:bg-accent'}`} onClick={() => setMobileMenuOpen(false)}>
-              {user.role === 'student' ? 'My Learning' : 'Home'}
+              {user.role === 'student' ? 'My Learning' : user.role === 'super_admin' ? 'Super Admin' : user.role === 'department_admin' ? 'Department' : 'Home'}
             </Link>
             <Link to="/courses" className={`px-4 py-2 rounded-md smooth-transition ${isActive('/courses') ? 'bg-primary text-primary-foreground' : 'hover:bg-accent'}`} onClick={() => setMobileMenuOpen(false)}>
               Courses
