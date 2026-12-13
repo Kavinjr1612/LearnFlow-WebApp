@@ -46,10 +46,10 @@ export default function Login() {
     let error: string | null = null;
     
     if (loginMode === 'email') {
-      const result = await login(email, password);
+      const result = await login(email.trim(), password);
       error = result.error;
     } else {
-      const result = await loginWithStudentId(studentId, password);
+      const result = await loginWithStudentId(studentId.trim().toUpperCase(), password);
       error = result.error;
     }
     
@@ -146,7 +146,7 @@ export default function Login() {
                     type="email"
                     placeholder="your@email.com"
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(e) => setEmail(e.target.value.replace(/\s+/g, ''))}
                     required
                     className="h-11 border-2"
                   />
@@ -187,7 +187,7 @@ export default function Login() {
                     type="text"
                     placeholder="CS2024001"
                     value={studentId}
-                    onChange={(e) => setStudentId(e.target.value.toUpperCase())}
+                    onChange={(e) => setStudentId(e.target.value.replace(/\s+/g, '').toUpperCase())}
                     required
                     className="h-11 border-2"
                   />
